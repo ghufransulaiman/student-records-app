@@ -42,5 +42,6 @@ export const getStudent     = (id) => apiClient.get(`/students/${id}`)
 export const createStudent  = (s) => apiClient.post('/students', s)
 export const updateStudent  = (id, s) => apiClient.put(`/students/${id}`, s)
 export const deleteStudent  = (id) => apiClient.delete(`/students/${id}`)
+export const toggleStudent = (id) => apiClient.patch(`/students/${id}/toggle`)
 
 export default apiClient

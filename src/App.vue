@@ -3,7 +3,7 @@ import { ref, onMounted } from 'vue'
 import StudentForm from './components/StudentForm.vue'
 import StudentList from './components/StudentList.vue'
 import {
-  getStudents, createStudent, updateStudent, deleteStudent
+  getStudents, createStudent, updateStudent, deleteStudent, toggleStudent
 } from './api/studentApi.js'
 
 const students       = ref([])
@@ -51,6 +51,15 @@ async function handleDelete(id) {
   }
 }
 
+async function handleToggle(id) {
+  try {
+    await toggleStudent(id)
+    await load()
+  } catch (e) {
+    errorMsg.value = 'Toggle failed.'
+  }
+}
+
 onMounted(load)
 </script>
 
@@ -70,8 +79,9 @@ onMounted(load)
       @cancel="handleCancel" />
 
     <StudentList
-      :students="students"
-      @edit="handleEdit"
-      @delete="handleDelete" />
+        :students="students"
+        @edit="handleEdit"
+        @delete="handleDelete"
+        @toggle="handleToggle" />
   </main>
 </template>

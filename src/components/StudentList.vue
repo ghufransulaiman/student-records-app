@@ -1,6 +1,6 @@
 <script setup>
 defineProps({ students: { type: Array, required: true } })
-const emit = defineEmits(['edit', 'delete'])
+const emit = defineEmits(['edit', 'delete', 'toggle'])
 </script>
 
 <template>
@@ -26,7 +26,10 @@ const emit = defineEmits(['edit', 'delete'])
         <td>{{ Number(s.gpa).toFixed(2) }}</td>
         <td>{{ s.year }}</td>
         <td>
-          <span :class="s.active ? 'badge ok' : 'badge no'">
+          <span
+            :class="s.active ? 'badge ok' : 'badge no'"
+            style="cursor:pointer"
+            @click="emit('toggle', s.id)">
             {{ s.active ? 'Active' : 'Inactive' }}
           </span>
         </td>

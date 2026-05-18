@@ -103,6 +103,20 @@ app.delete('/students/:id', async (req, res) => {
   }
 })
 
+// --- PATCH toggle active ---
+app.patch('/students/:id/toggle', async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      'SELECT active FROM students WHERE id = ?', [req.params.id])
+    if (!rows.length) return res.status(404).json({ error: 'Not found' })
+    const newActive = rows[0].active ? 0 : 1
+    await pool.query(
+      'UPDATE students SET active = ? WHERE id = ?', [newActive, req.params.id])
+    res.json({ id: Number(req.params.id), active: Boolean(newActive) })
+  } catch (err) {
+    res.status(500).json({ error: 'Database error' })
+  }
+})
 const PORT = 3000
 app.listen(PORT, () =>
   console.log(`API running at http://localhost:${PORT}`)
